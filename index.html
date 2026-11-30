@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacky Jackson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet studio portfolio: the work is loud, everything else whispers
+   IDEA a gallery index: small wall text, big pieces, separate rooms (Work, About, each project)
+   PICTURE the work itself: a looping reel, then a two-up grid of large tiles
+   COLOUR light grey wall #f2f2f0, near-black ink, mid grey for secondary text; no accent
+   TYPE Inter only: 14px for nav and captions, one large 400-weight statement
+   LAYOUT tiny nav top; work fills the width with thin gutters; phones go single column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111112);--ink:light-dark(#111111,#ededed);--soft:light-dark(#8a8a8a,#7c7c80);--line:light-dark(#dcdcd8,#26262a);--tile:light-dark(#e6e6e3,#1b1b1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.pad{padding-inline:max(2.4vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+header .pad{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+header nav{display:flex;gap:22px}
+header a{padding:10px 0}
+header .name{font-size:clamp(18px,1.6vw,22px);font-weight:500;letter-spacing:-.01em}
+header nav a{color:var(--soft)}
+header nav a:hover,header nav a[aria-current=page]{color:var(--ink)}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.view[hidden]{display:none}
+.media{position:relative;overflow:hidden;background:var(--tile)}
+.media>svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.reel{aspect-ratio:16/9;max-height:86svh;width:100%;background:#000}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:clamp(48px,8vw,120px)}
+.intro p{margin:0;font-size:clamp(24px,2.8vw,38px);line-height:1.15;letter-spacing:-.02em;max-width:16em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 12px;padding-bottom:96px}
+.card .media{aspect-ratio:4/3}
+.card.wide{grid-column:1/-1}
+.card.wide .media{aspect-ratio:21/9}
+.card:hover .media>svg,.card:focus-visible .media>svg{transform:scale(1.03)}
+.cap{display:flex;justify-content:space-between;gap:16px;padding-top:10px}
+.cap span{color:var(--soft)}
+.dot{position:absolute;left:14px;bottom:14px;color:#fff;font-size:13px;display:flex;align-items:center;gap:6px;opacity:.9}
+footer .pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:28px 36px;border-top:1px solid var(--line);color:var(--soft)}
+footer a:hover{color:var(--ink)}
+footer .r{text-align:right}
+/* project page */
+.ptitle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:clamp(40px,6vw,88px) 28px}
+.ptitle h1{margin:0;font-weight:400;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.02em;line-height:1.05}
+.ptitle p{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.35;max-width:30em}
+.hero{aspect-ratio:16/9;max-height:86svh;width:100%}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;display:grid;place-items:center;cursor:pointer}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:40px 64px}
+.info .txt p{margin:0 0 14px;font-size:16px;line-height:1.55;max-width:34em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.cols h2,.about h2{font-size:14px;font-weight:500;margin:0 0 10px}
+.cols dl{margin:0}
+.cols dt{color:var(--soft)}
+.cols dd{margin:0 0 10px}
+.cols ul,.about ul{list-style:none;margin:0;padding:0}
+.cols li a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:3px 0}
+.stack{display:grid;gap:12px}
+.stack .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stack .media{aspect-ratio:16/9}
+.stack .two .media{aspect-ratio:4/5}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:64px 80px;border-top:1px solid var(--line);margin-top:64px}
+.pn a{display:block;padding-top:16px}
+.pn a.nx{text-align:right}
+.pn span{color:var(--soft);display:block;margin-bottom:6px}
+.pn b{font-weight:400;font-size:clamp(22px,3.4vw,46px);letter-spacing:-.02em;line-height:1.05;display:block}
+.pn a:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:clamp(40px,6vw,88px) 96px}
+.about .media{aspect-ratio:1/1;align-self:start}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.about .big{font-size:clamp(20px,2vw,27px);line-height:1.25;letter-spacing:-.015em;margin:0 0 40px;max-width:22em}
+.about .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:16px}
+.about li{padding:2px 0}
+.note{color:var(--soft);font-size:13px;padding-bottom:20px}
+@media(max-width:720px){.intro,.ptitle,.info,.about{grid-template-columns:minmax(0,1fr)}.about .lists{grid-template-columns:repeat(2,minmax(0,1fr))}footer .pad{grid-template-columns:repeat(2,minmax(0,1fr))}footer .r{text-align:left}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr);gap:36px}.card.wide .media{aspect-ratio:4/3}.stack .two{grid-template-columns:minmax(0,1fr)}}
+.view,footer{transition:opacity .28s ease,transform .28s ease}
+.out{opacity:0;transform:translateY(-8px)}
+.rise{animation:rise .9s cubic-bezier(.16,.8,.24,1) var(--d,0ms) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.rise.media>svg,.rise.media>img,.rise.media>video,.rise .media>svg,.rise .media>img{animation:settle 1.6s cubic-bezier(.16,.8,.24,1) var(--d,0ms) backwards}
+@keyframes settle{from{transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="pad">
+  <a class="name" href="#work">Jacky Jackson</a>
+  <nav><a href="#work" id="nWork">Work</a><a href="#about" id="nAbout">About</a></nav>
+</div></header>
+
+<main id="vWork" class="view">
+  <div class="pad"><div class="media reel"><video src="reel.mp4" poster="reel-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Showreel preview"></video></div></div>
+  <section class="pad intro">
+    <p>Hello, I’m Jacky.</p>
+    <p>I’m a Toronto based designer and software engineer who is in love with motion and 3D.</p>
+  </section>
+  <section class="pad grid" id="grid" aria-label="Work"></section>
+</main>
+
+<main id="vAbout" class="view" hidden>
+  <section class="pad about">
+    <div class="media portrait"><img src="me.jpg" alt="Jacky Jackson" width="1240" height="1240"></div>
+    <div>
+      <p class="big">I’m Jacky, a Toronto based designer and software engineer who is in love with motion and 3D. I strive to work on technically challenging and complex projects that unite the bounds of abstraction and realism.</p>
+      <p class="big" style="margin-top:-24px">Always curious about new and interesting projects and people, so say hi.</p>
+      <div class="lists">
+        <div><h2>Disciplines</h2><ul><li>3D motion design</li><li>Design</li><li>Software engineering</li></ul></div>
+        <div><h2>Tools</h2><ul><li>Cinema 4D</li><li>Houdini</li><li>Substance</li><li>Redshift</li><li>DaVinci Resolve</li><li>After Effects</li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="mailto:jacky@jackyj.io">jacky@jackyj.io</a></li><li><a href="https://www.instagram.com/jackyjacksn/">Instagram</a></li><li><a href="https://vimeo.com/jackyjackson">Vimeo</a></li><li><a href="https://twitter.com/jackyjackson_">Twitter</a></li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="vCase" class="view" hidden></main>
+
+<footer><div class="pad">
+  <a href="mailto:jacky@jackyj.io">jacky@jackyj.io</a>
+  <span>Toronto, ON</span>
+  <span><a href="https://www.instagram.com/jackyjacksn/">Instagram</a>, <a href="https://vimeo.com/jackyjackson">Vimeo</a>, <a href="https://twitter.com/jackyjackson_">Twitter</a></span>
+  <span class="r">© 2026 Jacky Jackson</span>
+</div><div class="pad note">Projects are sample placeholders. Your own images, videos and credits go here.</div></footer>
+
+<script>
+{
+const P=[
+ {id:'tidal',t:'Tidal',client:'Saltwork Co.',year:'2026',kind:'waves',c:['#3b6fd8','#cfe9ff','#0c2350'],video:true,wide:true,
+  sum:'A motion identity for a small-batch sea salt brand, built from the rhythm of tide lines.',
+  txt:['Saltwork wanted packaging, social and in-store screens to feel like one living system. I built a set of wave curves that loop at any length, so a six-second story and a two-minute window display come from the same source.','I designed the motion language, animated the launch film and its social cutdowns, and wrote the guide the in-house team now works from.'],
+  cr:[['Client','Saltwork Co.'],['Agency','Field & Form'],['Creative director','Lena Ortiz'],['Motion design','Jacky Jackson'],['Sound','Hum Audio']]},
+ {id:'night-market',t:'Night Market',client:'Lantern Network',year:'2025',kind:'sphere',c:['#e2643f','#ffd9a0','#1d1020'],video:true,
+  sum:'Main titles for a docuseries about late-night food stalls across Asia.',
+  txt:['Paper lanterns drift through a dark market, each one lighting a different dish as the credits pass. Everything is procedural, so the lanterns could be re-timed every time the edit changed.','I pitched the concept, built the lantern setup and lighting in Houdini, and composited the final sequence.'],
+  cr:[['Network','Lantern Network'],['Studio','Northbound'],['Director','Sam Reyes'],['Lead designer','Jacky Jackson'],['Music','Ida Kwan']]},
+ {id:'kiln',t:'Kiln',client:'Kiln Ceramics',year:'2025',kind:'rings',c:['#b4532a','#efe1d3','#3a1a0c'],video:false,
+  sum:'Identity for a ceramics studio, drawn from the marks a potter’s wheel leaves behind.',
+  txt:['The mark is a set of thrown rings that changes weight for each product line. It works stamped into clay as well as it does on screen.','Logo, type system, packaging, signage and art direction for the website.'],
+  cr:[['Client','Kiln Ceramics'],['Design','Jacky Jackson'],['Photography','Ari Moss']]},
+ {id:'signal-bloom',t:'Signal Bloom',client:'Arc Audio',year:'2024',kind:'grid',c:['#6d5ae6','#9ff0ff','#0a0d1a'],video:true,wide:true,
+  sum:'Launch film for a pair of wireless earbuds, where sound grows like a field of light.',
+  txt:['A field of points rises and blooms in time with the track, turning frequency into form, with the product at the centre as its source.','Look development, product lighting, simulation and final renders.'],
+  cr:[['Client','Arc Audio'],['Agency','Meridian'],['Director','Theo Banks'],['3D','Jacky Jackson'],['Edit','Cut Shop']]},
+ {id:'paper-orchard',t:'Paper Orchard',client:'Field Quarterly',year:'2024',kind:'blobs',c:['#4f9a5b','#f3e7a2','#1f3b26'],video:false,
+  sum:'An illustration series for a magazine issue on the future of farming.',
+  txt:['Cut-paper shapes stacked into orchards, soil and weather. Each piece opens one essay and works as a full spread or a small inline image.','Twelve illustrations, the cover, and animated versions for the digital edition.'],
+  cr:[['Publication','Field Quarterly'],['Art director','Mina Cho'],['Illustration','Jacky Jackson']]},
+ {id:'low-tide',t:'Low Tide Festival',client:'Low Tide',year:'2023',kind:'stripes',c:['#d9485f','#f6d6d6','#22262e'],video:false,
+  sum:'Key art and a poster system for a three-day coastal music festival.',
+  txt:['Horizon stripes shift colour for each day of the lineup, so every poster, wristband and story frame tells you which day it belongs to.','Key art, poster series, lineup animations and on-site signage.'],
+  cr:[['Client','Low Tide Festival'],['Design','Jacky Jackson'],['Print','Riso Club']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let uid=0;
+function art(kind,c,seed){
+  let s=seed*9973+7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const id='g'+(uid++),[a,b,d]=c;let g='';
+  const defs=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d}"/><stop offset="1" stop-color="${a}"/></linearGradient><radialGradient id="${id}r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${b}"/><stop offset=".55" stop-color="${a}"/><stop offset="1" stop-color="${d}"/></radialGradient><radialGradient id="${id}v" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>`;
+  if(kind==='waves'){g=`<rect width="400" height="300" fill="url(#${id})"/>`;for(let i=0;i<14;i++){const y=60+i*17,amp=10+r()*16,ph=r()*6;let p=`M-10 ${y}`;for(let x=0;x<=420;x+=20)p+=` L${x} ${(y+Math.sin(x/40+ph)*amp).toFixed(1)}`;g+=`<path d="${p}" fill="none" stroke="${i%3?b:'#fff'}" stroke-opacity="${.3+i/30}" stroke-width="${2+i/4}"/>`}}
+  else if(kind==='sphere'){g=`<rect width="400" height="300" fill="${d}"/>`;for(let i=0;i<9;i++){const x=r()*400,y=40+r()*200,rr=14+r()*46;g+=`<ellipse cx="${x}" cy="${y+rr*1.1}" rx="${rr*.8}" ry="${rr*.18}" fill="#000" opacity=".35"/><circle cx="${x}" cy="${y}" r="${rr}" fill="url(#${id}r)" opacity="${.55+r()*.45}"/>`}}
+  else if(kind==='rings'){g=`<rect width="400" height="300" fill="${b}"/>`;const cx=140+r()*120,cy=150+r()*40;for(let i=14;i>0;i--)g+=`<circle cx="${cx}" cy="${cy}" r="${i*17}" fill="${i%2?a:b}"/>`;g+=`<circle cx="${cx}" cy="${cy}" r="10" fill="${d}"/>`}
+  else if(kind==='blobs'){g=`<rect width="400" height="300" fill="${b}"/>`;for(let i=0;i<11;i++){const x=r()*400,y=r()*300,rr=30+r()*80;g+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${[a,d,'#fff'][i%3]}" opacity="${.5+r()*.4}" style="mix-blend-mode:multiply"/>`}}
+  else if(kind==='grid'){g=`<rect width="400" height="300" fill="${d}"/>`;for(let x=10;x<400;x+=20)for(let y=10;y<300;y+=20){const dist=Math.hypot(x-200,y-150)/250,v=Math.max(0,1-dist)*(0.6+r()*.4);g+=`<circle cx="${x}" cy="${y}" r="${(1+v*8).toFixed(1)}" fill="${v>.5?b:a}" opacity="${(.25+v*.75).toFixed(2)}"/>`}}
+  else{g=`<rect width="400" height="300" fill="${b}"/>`;for(let i=0;i<7;i++){const h=300/7;g+=`<rect x="0" y="${i*h}" width="400" height="${h*(.5+r()*.5)}" fill="${[a,d,a,b][i%4]}"/>`}g+=`<circle cx="${280+r()*60}" cy="110" r="58" fill="#fff" opacity=".9"/>`}
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${defs}${g}<rect width="400" height="300" fill="url(#${id}v)"/></svg>`;
+}
+const tri='<svg width="12" height="12" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+
+const rv=document.querySelector('.reel video');if(rv){rv.muted=true;const p=rv.play();if(p&&p.catch)p.catch(()=>{});}
+document.getElementById('grid').innerHTML=P.map((p,i)=>`<a class="card" href="#${p.id}"><div class="media">${art(p.kind,p.c,i+1)}${p.video?`<span class="dot">${tri}Film</span>`:''}</div><div class="cap"><b style="font-weight:400">${esc(p.t)}</b><span>${esc(p.client)}</span></div></a>`).join('');
+
+const vW=document.getElementById('vWork'),vA=document.getElementById('vAbout'),vC=document.getElementById('vCase');
+const nW=document.getElementById('nWork'),nA=document.getElementById('nAbout');
+function renderCase(p){
+  const i=P.indexOf(p),n=P[(i+1)%P.length],pv=P[(i-1+P.length)%P.length];
+  vC.innerHTML=`<section class="pad ptitle"><div><h1>${esc(p.t)}</h1><div style="color:var(--soft);margin-top:8px">${esc(p.client)}, ${esc(p.year)}</div></div><p>${esc(p.sum)}</p></section>
+  <div class="pad"><div class="media hero">${art(p.kind,p.c,i+11)}${p.video?`<button class="play" type="button" aria-label="Play film (placeholder)">${tri.replace(/12/g,'20')}</button>`:''}</div></div>
+  <section class="pad info"><div class="txt">${p.txt.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+   <div class="cols"><div><h2>Credits</h2><dl>${p.cr.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>
+   <div><h2>Links</h2><ul><li><a href="https://example.com">View live project</a></li>${p.video?'<li><a href="https://vimeo.com">Watch on Vimeo</a></li>':''}<li><a href="https://www.behance.net">Behance case study</a></li></ul></div></div></section>
+  <div class="pad stack"><div class="media">${art(p.kind,p.c,i*7+21)}</div><div class="two"><div class="media">${art(p.kind,p.c,i*7+22)}</div><div class="media">${art(p.kind,p.c,i*7+23)}</div></div><div class="media">${art(p.kind,p.c,i*7+24)}</div></div>
+  <nav class="pad pn" aria-label="More projects"><a class="pv" href="#${pv.id}"><span>← Previous project</span><b>${esc(pv.t)}</b></a><a class="nx" href="#${n.id}"><span>Next project →</span><b>${esc(n.t)}</b></a></nav>`;
+}
+const views=[vW,vA,vC],foot=document.querySelector('footer'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let timer=0;
+function targets(v){
+  if(v===vW)return [...v.querySelectorAll('.reel,.intro p,.card')];
+  if(v===vA)return [...v.querySelectorAll('.portrait,.about .big,.about .lists')];
+  return [...v.querySelectorAll('.ptitle>*,.hero,.info>*,.stack>*,.pn')];
+}
+function reveal(v){
+  const els=targets(v);els.push(foot);
+  els.forEach((el,k)=>{el.classList.remove('rise');void el.offsetWidth;el.style.setProperty('--d',Math.min(k,7)*90+'ms');el.classList.add('rise')});
+}
+function apply(){
+  const h=location.hash.slice(1),p=P.find(x=>x.id===h);
+  vW.hidden=!!p||h==='about';vA.hidden=h!=='about';vC.hidden=!p;
+  if(p)renderCase(p);
+  nW.toggleAttribute('aria-current',!vW.hidden);if(!vW.hidden)nW.setAttribute('aria-current','page');
+  nA.toggleAttribute('aria-current',h==='about');if(h==='about')nA.setAttribute('aria-current','page');
+  window.scrollTo(0,0);
+  const v=views.find(x=>!x.hidden);
+  views.forEach(x=>x.classList.remove('out'));foot.classList.remove('out');
+  if(!reduce.matches)reveal(v);
+}
+function route(){
+  clearTimeout(timer);
+  const cur=views.find(x=>!x.hidden);
+  if(reduce.matches||!cur){apply();return}
+  cur.classList.add('out');foot.classList.add('out');
+  timer=setTimeout(apply,300);
+}
+addEventListener('hashchange',route);apply();
+}
+</script>
+</body>
+</html>
